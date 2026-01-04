@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in</title>
+  <meta name="description" content="Simple login page" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="overrides.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="auth-card" aria-labelledby="signin-title">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🔐</div>
+        <h1 id="signin-title">Welcome back</h1>
+        <p class="subtitle">Sign in to your account</p>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+          <p class="error" id="emailError" role="alert" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" minlength="6" required />
+            <button type="button" class="toggle" id="togglePassword" aria-label="Show password">Show</button>
+          </div>
+          <p class="error" id="passwordError" role="alert" aria-live="polite"></p>
+        </div>
+
+        <div class="row">
+          <label class="checkbox">
+            <input type="checkbox" id="remember" name="remember" />
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="link" aria-disabled="true" title="Demo only">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn primary" id="submitBtn">
+          <span>Sign in</span>
+        </button>
+
+        <p class="hint">Don't have an account? <a href="register.html" class="link">Create one</a></p>
+
+        <p class="hint">Demo only. No data is sent to a server.</p>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

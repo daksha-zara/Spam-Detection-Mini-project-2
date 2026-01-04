@@ -1,0 +1,36 @@
+/* Size overrides to make the auth UI larger */
+.auth-card {
+  max-width: 640px;
+  padding: 36px;
+}
+.logo { font-size: 36px; }
+#signin-title, #register-title { font-size: 1.75rem; }
+.subtitle { font-size: 1rem; }
+label { font-size: 1rem; }
+input[type="email"], input[type="password"] { padding: 14px 16px; }
+.toggle { padding: 12px 14px; }
+.btn { padding: 14px 18px; font-size: 1rem; }
+
+/* General responsive improvements */
+.row { flex-wrap: wrap; }
+
+/* Upload page helpers */
+.uploader .row { flex-wrap: wrap; }
+.uploader input[type="file"] { max-width: 100%; }
+
+/* Responsive typography and spacing */
+@media (max-width: 640px) {
+  .auth-card { padding: 24px; max-width: 100%; }
+  #signin-title, #register-title, #upload-title { font-size: 1.5rem; }
+  .logo { font-size: 30px; }
+  .btn { padding: 12px 16px; font-size: 0.95rem; }
+  input[type="email"], input[type="password"], textarea.message { padding: 12px 14px; }
+}
+
+@media (max-width: 380px) {
+  .auth-card { padding: 18px; }
+  #signin-title, #register-title, #upload-title { font-size: 1.35rem; }
+  .subtitle { font-size: 0.9rem; }
+  label { font-size: 0.95rem; }
+  .btn { padding: 10px 14px; font-size: 0.9rem; }
+}

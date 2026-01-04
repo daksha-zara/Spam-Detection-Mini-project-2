@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Upload image</title>
+  <meta name="description" content="Upload image after login" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="overrides.css" />
+  <style>
+    .uploader { margin-top: 16px; border: 1px dashed #334155; border-radius: 12px; padding: 18px; background: #0b132a; }
+    .uploader.drag { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.25); }
+    .uploader .row { justify-content: flex-start; gap: 12px; }
+    .preview { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+    .preview .item { background: #0f172a; border: 1px solid #263042; border-radius: 10px; padding: 8px; }
+    .preview img { width: 100%; height: 120px; object-fit: cover; border-radius: 6px; display: block; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+    .muted { color: #9ca3af; font-size: 0.9rem; }
+    textarea.message { width: 100%; min-height: 110px; padding: 14px 16px; border-radius: 10px; border: 1px solid #374151; background: #0f172a; color: #e5e7eb; outline: none; }
+    textarea.message:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.25); }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="auth-card" aria-labelledby="upload-title">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🖼️</div>
+        <h1 id="upload-title">Upload your image</h1>
+        <p class="subtitle">Only accessible after sign in</p>
+      </div>
+
+      <div class="row toolbar">
+        <span class="muted" id="welcomeText"></span>
+        <button class="btn" id="logoutBtn" title="Sign out">Logout</button>
+      </div>
+
+      <section class="uploader" id="dropZone" aria-label="Image uploader">
+        <p class="muted">Drag & drop image files here, or select below</p>
+        <div class="row">
+          <input type="file" id="fileInput" accept="image/*" multiple>
+          <button class="btn primary" id="clearBtn" type="button">Clear</button>
+        </div>
+      </section>
+
+      <div class="preview" id="preview"></div>
+
+      <div class="field" style="margin-top:18px;">
+        <label for="messageBox">Message (optional)</label>
+        <textarea id="messageBox" class="message" placeholder="Paste or type text/URL here for scanning..."></textarea>
+        <div class="row" style="margin-top:10px; justify-content:flex-end;">
+          <button class="btn" id="analyzeBtn" type="button">Analyze message</button>
+        </div>
+      </div>
+
+      <p class="hint">Demo only. Images are not uploaded to a server; previews are local to your browser.</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script src="upload.js"></script>
+</body>
+</html>

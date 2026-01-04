@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="160" height="40" viewBox="0 0 160 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Demo Logo</title>
+  <desc id="desc">A simple lock icon and text for a demo login page logo</desc>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="160" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <rect x="4" y="6" width="28" height="28" rx="8" fill="url(#g)"/>
+    <path d="M22 22v-3a6 6 0 0 0-12 0v3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="8" y="22" width="16" height="10" rx="2" stroke="white" stroke-width="2"/>
+    <circle cx="16" cy="27" r="1.6" fill="white"/>
+  </g>
+  <text x="44" y="26" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="white" letter-spacing="0.5">SimpleLogin</text>
+</svg>
